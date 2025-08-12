@@ -1,7 +1,9 @@
 package com.zadevsystem.AuthorAndBooks;
 
 import com.zadevsystem.AuthorAndBooks.domain.dto.AuthorDto;
+import com.zadevsystem.AuthorAndBooks.domain.dto.BookDto;
 import com.zadevsystem.AuthorAndBooks.domain.entities.AuthorEntity;
+import com.zadevsystem.AuthorAndBooks.domain.entities.BookEntity;
 
 public final class TestDataUtil {
     private TestDataUtil(){
@@ -39,5 +41,35 @@ public final class TestDataUtil {
                 .build();
     }
 
+    public static BookEntity createTestBookEntityA(final AuthorEntity authorEntity) {
+        return BookEntity.builder()
+                .isbn("978-1-2345-6789-0")
+                .title("The Shadow in the Attic")
+                .authorEntity(authorEntity)
+                .build();
+    }
 
+    public static BookDto createTestBookDtoA(final AuthorDto authorDto) {
+        return BookDto.builder()
+                .isbn("978-1-2345-6789-0")
+                .title("The Shadow in the Attic")
+                .author(authorDto)
+                .build();
+    }
+
+    public static BookEntity createTestBookB(final AuthorEntity authorEntity) {
+        return BookEntity.builder()
+                .isbn("978-1-2345-6789-1")
+                .title("Beyond the Horizon")
+                .authorEntity(authorEntity)
+                .build();
+    }
+
+    public static BookEntity createTestBookC(final AuthorEntity authorEntity) {
+        return BookEntity.builder()
+                .isbn("978-1-2345-6789-2")
+                .title("The Last Ember")
+                .authorEntity(authorEntity)
+                .build();
+    }
 }
